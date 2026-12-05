@@ -27,7 +27,7 @@ export function renderFences(markdown: string, session: Session): FenceRenders {
 
   mermaidFences(markdown).forEach((source, index) => {
     try {
-      const diagram = renderDiagram(source, theme, canvas);
+      const diagram = renderDiagram(source, theme, { canvas });
       diagrams.push({ type: diagram.type, png: previewPng(diagram) });
     } catch (error) {
       if (!(error instanceof PeleError)) throw error;

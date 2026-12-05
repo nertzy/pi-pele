@@ -13,6 +13,7 @@ const expectedFiles = [
   "src/diagram.ts",
   "src/fences.ts",
   "src/figure.ts",
+  "src/fonts.ts",
   "src/output.ts",
   "src/palette.ts",
   "src/pi-theme.ts",
