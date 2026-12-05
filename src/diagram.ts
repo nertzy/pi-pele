@@ -1,5 +1,6 @@
 import { render } from "pele";
 
+import { diagramFonts } from "./fonts.ts";
 import { type Canvas, staticSvg, type ThemeVariables } from "./static-svg.ts";
 
 /** A rendered diagram: a standalone SVG and its size in CSS pixels. */
@@ -21,7 +22,10 @@ export interface Diagram {
 export function renderDiagram(
   source: string,
   theme: ThemeVariables,
-  canvas: Canvas = "painted",
+  {
+    canvas = "painted",
+    fontStack,
+  }: { canvas?: Canvas; fontStack?: string } = {},
 ): Diagram {
   const { svg, width, height, type } = render(source, {
     // A fixed size, not one that tracks a container's width: the SVG is
@@ -31,5 +35,10 @@ export function renderDiagram(
     // hole. Without images Pele still draws the node's label.
     images: false,
   });
-  return { svg: staticSvg(svg, theme, canvas), width, height, type };
+  return {
+    svg: staticSvg(svg, { ...theme, ...diagramFonts(fontStack) }, canvas),
+    width,
+    height,
+    type,
+  };
 }

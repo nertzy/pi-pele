@@ -1,7 +1,6 @@
 import { type Color, colorToHex, mixColors } from "@earendil-works/pi-tui";
 
 import type { ThemeVariables } from "./static-svg.ts";
-import { FONTS } from "./themes.ts";
 
 export type PaletteColors = Readonly<
   Record<"text" | "muted" | "borderMuted" | "accent" | "error", Color>
@@ -16,7 +15,6 @@ export function diagramPalette(
     colorToHex(mixColors(page, colors.text, amount, "srgb"));
 
   return {
-    ...FONTS,
     "--pele-bg": colorToHex(page),
     "--pele-fg": colorToHex(colors.text),
     "--pele-muted": colorToHex(colors.muted),

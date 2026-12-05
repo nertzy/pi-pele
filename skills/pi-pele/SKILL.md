@@ -14,6 +14,6 @@ For a file, choose `light` or `dark` from where the diagram will appear. Pass `-
 pi-pele flow.mmd --output docs/flow.svg --theme light
 ```
 
-Pipe raw Mermaid on stdin instead of passing an input path when drawing from generated text. Use a `.png` output for raster images; pass `--scale` to change their resolution.
+Pass `--font-stack "Family One, Family Two"` for a requested label font on a CLI render. Pipe raw Mermaid on stdin instead of passing an input path when drawing from generated text. Use a `.png` output for raster images; pass `--scale` to change their resolution.
 
 If `pi-pele` is not on PATH, run `node ../../bin/pi-pele.mjs` resolved relative to this skill's directory in the installed package. On a parse error, fix the indicated source line and rerun. Report the written path only after the command succeeds.
