@@ -6,7 +6,7 @@ import { renderDiagram } from "./diagram.ts";
 import { fileFormat, writeDiagramFile } from "./output.ts";
 import { THEMES } from "./themes.ts";
 
-const usage = `Usage: pi-pele [input.mmd|-] --output <file.svg|file.png> (--theme light|dark | --pi-theme <file.json>) [--scale <number>]
+const usage = `Usage: pi-pele [input.mmd|-] --output <file.svg|file.png> (--theme light|dark | --pi-theme <file.json>) [--scale <number>] [--font-stack <families>]
 
 Read Mermaid from a file or stdin. Set --scale for PNG pixels per diagram unit (default 2).`;
 
@@ -42,6 +42,7 @@ export async function main(args: string[]): Promise<void> {
       theme: { type: "string" },
       "pi-theme": { type: "string" },
       scale: { type: "string" },
+      "font-stack": { type: "string" },
     },
   });
   if (values.help) {
@@ -65,7 +66,9 @@ export async function main(args: string[]): Promise<void> {
     throw new Error("Supply a Mermaid file or pipe Mermaid text on stdin.");
   const source =
     path === "-" ? await text(process.stdin) : await readFile(path, "utf8");
-  const diagram = renderDiagram(source, theme);
+  const diagram = renderDiagram(source, theme, {
+    fontStack: values["font-stack"],
+  });
   const dimensions = await writeDiagramFile(diagram, values.output, scale);
   console.log(`Wrote ${values.output}${dimensions}.`);
 }

@@ -13,6 +13,7 @@ Guidance for coding agents working in this repository. Read [CONTRIBUTING.md](CO
 - `src/rasterize.ts`, `src/preview.ts`: SVG to PNG with resvg, and the PNG a session shows inline.
 - `src/figure.ts`: the component that draws that PNG in the transcript at its own size.
 - `src/themes.ts`, `src/pi-theme.ts`: the fixed light and dark themes, and how a diagram shown in a session looks: Pele's variables from the Pi theme and the terminal's background color.
+- `src/fonts.ts`: system label fonts, the user preference, and CLI stack handling.
 - `src/fences.ts`: finds Mermaid code fences in Markdown.
 - `test/`: tests named for the source file they cover, plus `samples.ts`, a diagram of each type Pele supports.
 - `scripts/check-package-contents.mjs`: the published file list.

@@ -42,6 +42,18 @@ Use `--scale` for a higher- or lower-resolution PNG. A parse error goes to stder
 
 The CLI never queries a terminal. For empty tokens (`""`), a theme with `"appearance": "light"` gets black text on white; otherwise it gets light text on black. ANSI indices use a fixed palette rather than terminal overrides. For the colors of a _running_ Pi session, use the extension.
 
+## Label fonts
+
+Diagrams use a system UI font by default. An SVG viewer can choose its own UI font; inline figures and PNGs are drawn with fonts installed on the rendering machine. No fonts are downloaded or embedded.
+
+To prefer a font in both Pi and the CLI, put its family name on one line in `~/.config/pi-pele/font` (or `$XDG_CONFIG_HOME/pi-pele/font`). Set a different stack for one render with `--font-stack`:
+
+```sh
+pi-pele flow.mmd --output flow.svg --theme light --font-stack "IBM Plex Sans, Helvetica Neue"
+```
+
+The flag replaces the saved preference. Families are tried in order, followed by the system stack. Use comma-separated family names, not a CSS declaration. Monospace labels keep their own font stack.
+
 ## Render a diagram
 
 The `render_diagram` tool lets the model draw a diagram for you. Ask for one:
@@ -94,7 +106,7 @@ A diagram's own series colors take precedence over all three: the `themeVariable
 
 - Pele draws the diagrams, not Mermaid.js. It supports many but not all Mermaid diagram types, and its layouts differ. [Pele's documentation](https://pele.run) lists what it supports.
 - Inline images need a terminal that Pi can draw images in, such as Ghostty, Kitty, WezTerm, or iTerm2. Elsewhere a line of text stands in for the image, and writing files still works.
-- Pele sizes labels for a Helvetica-like font. PNGs are drawn with the first installed font of Arial, Helvetica, Liberation Sans, DejaVu Sans, and Noto Sans, so on a system with none of them labels may not fit their boxes.
+- Pele sizes labels for a Helvetica-like font. A wider font can make long labels extend beyond their boxes.
 - Images that a diagram links to are not fetched or embedded. The node keeps its label.
 - An SVG file has its colors written in, so it does not adapt to a page's light or dark mode the way Pele's own output can.
 - A `/pele` image keeps the colors of the theme that was active when it was drawn.

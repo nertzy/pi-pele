@@ -40,10 +40,14 @@ test("paints a dark background and light text in the dark theme", () => {
   assert.match(svg, /^<svg [^>]* fill="#e6e6e6"/);
 });
 
-test("names fonts a rasterizer can find instead of generic families", () => {
+test("names a system UI font and concrete rasterizer fallbacks", () => {
   const { svg } = renderDiagram(FLOWCHART, THEMES.light);
 
-  assert.match(svg, /^<svg [^>]*font-family:Arial, Helvetica, /);
+  assert.match(svg, /^<svg [^>]*font-family:[^;"]*system-ui, /);
+  assert.match(
+    svg,
+    /Arial, Helvetica, Liberation Sans, DejaVu Sans, Noto Sans, sans-serif/,
+  );
 });
 
 for (const [name, source] of Object.entries(SAMPLES)) {
