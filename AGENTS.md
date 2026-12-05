@@ -5,6 +5,9 @@ Guidance for coding agents working in this repository. Read [CONTRIBUTING.md](CO
 ## Layout
 
 - `extension.ts`: the Pi extension entry. It registers the `render_diagram` tool and how its calls are drawn, the `/pele` command, and the renderer for the diagrams `/pele` keeps in a session.
+- `bin/pi-pele.mjs`, `src/cli.ts`: the standalone command. `skills/pi-pele/SKILL.md` describes its use by agents.
+- `src/saved-theme.ts`: reads the diagram colors from a saved Pi theme without starting Pi.
+- `src/output.ts`: file formats and file writing shared by the extension and CLI.
 - `src/tool.ts`, `src/command.ts`: what the tool and the command do, written against the small part of Pi's context they read.
 - `src/diagram.ts`, `src/static-svg.ts`: Mermaid text to a standalone SVG. Pele's SVG is styled with CSS variables, which `static-svg.ts` resolves so a rasterizer can draw it.
 - `src/rasterize.ts`, `src/preview.ts`: SVG to PNG with resvg, and the PNG a session shows inline.

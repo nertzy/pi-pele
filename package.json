@@ -1,7 +1,7 @@
 {
   "name": "pi-pele",
   "version": "0.1.0",
-  "description": "Render Mermaid diagrams in Pi with Pele",
+  "description": "Render Mermaid diagrams with Pele from the CLI or inline in Pi",
   "type": "module",
   "license": "MIT",
   "author": "Grant Hutchins",
@@ -35,7 +35,12 @@
     "diagrams",
     "pele"
   ],
+  "bin": {
+    "pi-pele": "bin/pi-pele.mjs"
+  },
   "files": [
+    "bin/pi-pele.mjs",
+    "skills/pi-pele/SKILL.md",
     "extension.ts",
     "src/**/*.ts",
     "LICENSE"
@@ -44,6 +49,9 @@
     ".": "./extension.ts"
   },
   "pi": {
+    "skills": [
+      "./skills"
+    ],
     "extensions": [
       "./extension.ts"
     ]
@@ -60,13 +68,25 @@
   },
   "dependencies": {
     "@resvg/resvg-js": "2.6.2",
+    "jiti": "2.7.0",
     "pele": "1.13.0"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",
     "@earendil-works/pi-coding-agent": "*",
-    "@earendil-works/pi-tui": "*",
+    "@earendil-works/pi-tui": ">=1.5.2",
     "typebox": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-ai": {
+      "optional": true
+    },
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "typebox": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",

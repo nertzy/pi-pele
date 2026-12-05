@@ -1,16 +1,13 @@
-import { type Color, colorToHex, mixColors } from "@earendil-works/pi-tui";
+import type { Color } from "@earendil-works/pi-tui";
+
+import { diagramPalette, type PaletteColors } from "./palette.ts";
 
 import type { ThemeVariables } from "./static-svg.ts";
-import { FONTS, THEMES } from "./themes.ts";
+import { THEMES } from "./themes.ts";
 
 /** The part of Pi's `Theme` a diagram is colored from. */
 export interface PiTheme {
-  readonly colors: Readonly<
-    Record<
-      "toolPendingBg" | "text" | "muted" | "borderMuted" | "accent" | "error",
-      Color
-    >
-  >;
+  readonly colors: PaletteColors & { readonly toolPendingBg: Color };
 }
 
 /** The part of Pi's extension context a render reads. */
@@ -48,19 +45,5 @@ export function sessionThemeVariables(session: Session): ThemeVariables {
  * light and dark themes alike.
  */
 export function piThemeVariables({ colors }: PiTheme): ThemeVariables {
-  const toward = (amount: number) =>
-    colorToHex(mixColors(colors.toolPendingBg, colors.text, amount, "srgb"));
-
-  return {
-    ...FONTS,
-    "--pele-bg": colorToHex(colors.toolPendingBg),
-    "--pele-fg": colorToHex(colors.text),
-    "--pele-muted": colorToHex(colors.muted),
-    "--pele-line": colorToHex(colors.text),
-    "--pele-surface": toward(0.06),
-    "--pele-surface-alt": toward(0.12),
-    "--pele-border": colorToHex(colors.borderMuted),
-    "--pele-accent": colorToHex(colors.accent),
-    "--pele-critical": colorToHex(colors.error),
-  };
+  return diagramPalette(colors, colors.toolPendingBg);
 }

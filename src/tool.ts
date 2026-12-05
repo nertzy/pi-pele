@@ -1,13 +1,13 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, extname, resolve } from "node:path";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 
 import type { TextContent } from "@earendil-works/pi-ai";
 import { withFileMutationQueue } from "@earendil-works/pi-coding-agent";
 
-import { type Diagram, renderDiagram } from "./diagram.ts";
+import { renderDiagram } from "./diagram.ts";
+import { fileFormat, writeDiagramFile } from "./output.ts";
 import { type Session, sessionThemeVariables } from "./pi-theme.ts";
 import { previewPng } from "./preview.ts";
-import { rasterize } from "./rasterize.ts";
 import type { ThemeVariables } from "./static-svg.ts";
 import { THEMES } from "./themes.ts";
 
@@ -33,10 +33,6 @@ export interface RenderDiagramResult {
   readonly details: RenderDiagramDetails;
 }
 
-/** Device pixels per CSS pixel in a PNG file, unless the call sets `scale`. */
-const FILE_SCALE = 2;
-const FILE_MAX_SIDE = 8192;
-
 /**
  * Render a diagram for the session to look at, and write it to a file when
  * `output` names one.
@@ -57,7 +53,7 @@ export async function renderDiagramCall(
   if ((params.source === undefined) === (params.path === undefined)) {
     throw new Error("Expected exactly one of source and path.");
   }
-  const format = output === undefined ? undefined : fileFormat(output);
+  if (output !== undefined) fileFormat(output);
   if (output !== undefined && params.theme === undefined) {
     throw new Error(
       `Expected theme with output. Choose "light" or "dark" to suit where ${output} will be shown, or "pi" to keep this session's colors.`,
@@ -76,10 +72,10 @@ export async function renderDiagramCall(
       details: { png: previewPng(diagram) },
     };
   }
-  const written = await write(diagram, inCwd(session, output), {
-    format,
-    scale: params.scale ?? FILE_SCALE,
-  });
+  const file = inCwd(session, output);
+  const written = await withFileMutationQueue(file, () =>
+    writeDiagramFile(diagram, file, params.scale),
+  );
   const wrote = `Wrote ${output}${written}.`;
   return {
     content: [{ type: "text", text: `${rendered} ${wrote}` }],
@@ -95,15 +91,6 @@ export function callSummary(params: RenderDiagramParams): string {
   return `${subject}${target}${theme}`;
 }
 
-type FileFormat = "svg" | "png";
-
-function fileFormat(output: string): FileFormat {
-  const extension = extname(output).toLowerCase();
-  if (extension === ".svg") return "svg";
-  if (extension === ".png") return "png";
-  throw new Error(`Expected output to end in .svg or .png, got ${output}`);
-}
-
 /** Resolve a path argument, less the `@` some models prefix paths with. */
 function inCwd(session: Session, path: string): string {
   return resolve(session.cwd, path.replace(/^@/, ""));
@@ -116,27 +103,6 @@ function themeVariables(
   return theme === "light" || theme === "dark"
     ? THEMES[theme]
     : sessionThemeVariables(session);
-}
-
-/**
- * Write the diagram at its own size, and say what a reader of the result
- * cannot tell from the diagram's size alone: a PNG's size in pixels.
- */
-async function write(
-  diagram: Diagram,
-  file: string,
-  { format, scale }: { format: FileFormat | undefined; scale: number },
-): Promise<string> {
-  const raster =
-    format === "png"
-      ? rasterize(diagram, { scale, maxSide: FILE_MAX_SIDE })
-      : undefined;
-
-  await mkdir(dirname(file), { recursive: true });
-  await withFileMutationQueue(file, () =>
-    writeFile(file, raster?.png ?? diagram.svg),
-  );
-  return raster ? `, ${raster.width}x${raster.height} pixels` : "";
 }
 
 /** The line that declares the diagram's type, past front matter and comments. */
