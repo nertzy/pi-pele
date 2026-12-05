@@ -3,7 +3,7 @@
 [![CI](https://github.com/nertzy/pi-pele/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nertzy/pi-pele/actions/workflows/ci.yml)
 ![npm: unpublished](https://img.shields.io/badge/npm-unpublished-lightgrey)
 
-Render Mermaid diagrams in [Pi](https://github.com/earendil-works/pi) with [Pele](https://pele.run), Obsidian's Mermaid-to-SVG renderer. Diagrams appear inline in the session, colored to match your Pi theme, and can be written to SVG or PNG files. Rendering happens in-process: no browser, no network, no external command.
+Render Mermaid diagrams with [Pele](https://pele.run) from the command line or inline in [Pi](https://github.com/earendil-works/pi). The CLI writes SVG and PNG files without a Pi session. The extension uses the same renderer and shows diagrams in the transcript. Both render in-process without a browser or a network request.
 
 ## Install
 
@@ -11,7 +11,36 @@ Render Mermaid diagrams in [Pi](https://github.com/earendil-works/pi) with [Pele
 pi install git:github.com/nertzy/pi-pele
 ```
 
-Run `/reload` in existing sessions, or start a new one. It needs Node.js 24 or later.
+Run `/reload` in existing sessions, or start a new one. Pi loads the extension and the bundled `pi-pele` skill. Both the CLI and the extension need Node.js 24 or later.
+
+For the standalone command, install the package with npm instead:
+
+```sh
+npm install --global github:nertzy/pi-pele
+```
+
+To use the [agent skill](skills/pi-pele/SKILL.md) outside Pi, link the installed package's `skills/pi-pele` directory into your agent's skill directory. For example, for a host that reads `.agents/skills`:
+
+```sh
+mkdir -p .agents/skills
+ln -s "$(npm root --global)/pi-pele/skills/pi-pele" .agents/skills/pi-pele
+```
+
+## Command line
+
+Pass a Mermaid file or pipe raw Mermaid text on stdin. Choose the theme for the file's destination. The output extension selects the format.
+
+```sh
+pi-pele flow.mmd --output docs/flow.svg --theme light
+printf 'flowchart LR\n  A --> B\n' | pi-pele --output flow.png --theme dark
+pi-pele flow.mmd --output slide.png --pi-theme ./themes/solarized.json
+```
+
+Use `--scale` for a higher- or lower-resolution PNG. A parse error goes to stderr with a nonzero exit status and leaves the output untouched.
+
+**Saved Pi themes.** `--pi-theme` takes a JSON file, not a theme name. It reads the colors used by diagrams, including `vars` references, hex, OKLCH, OKHSL, and ANSI color indices. The diagram background comes from `export.pageBg`, not a tool panel. Without a page color, the CLI uses white for a light appearance and black otherwise.
+
+The CLI never queries a terminal. For empty tokens (`""`), a theme with `"appearance": "light"` gets black text on white; otherwise it gets light text on black. ANSI indices use a fixed palette rather than terminal overrides. For the colors of a _running_ Pi session, use the extension.
 
 ## Render a diagram
 
