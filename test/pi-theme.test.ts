@@ -5,7 +5,6 @@ import { Theme } from "@earendil-works/pi-coding-agent";
 import { colorToHex, rgbColor } from "@earendil-works/pi-tui";
 
 import { pageColor, piThemeVariables } from "../src/pi-theme.ts";
-import { FONTS } from "../src/themes.ts";
 import { terminalSession } from "./sessions.ts";
 
 test("colors a diagram from the Pi theme's tokens and the page", () => {
@@ -24,7 +23,6 @@ test("colors a diagram from the Pi theme's tokens and the page", () => {
   );
 
   assert.deepEqual(variables, {
-    ...FONTS,
     "--pele-bg": "#c8c8c8",
     "--pele-fg": "#000000",
     "--pele-muted": "#5a5a5a",

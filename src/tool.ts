@@ -64,7 +64,7 @@ export async function renderDiagramCall(
     params.source ??
     (await readFile(inCwd(session, params.path ?? ""), "utf8"));
   const { theme, canvas } = look(params.theme, session);
-  const diagram = renderDiagram(source, theme, canvas);
+  const diagram = renderDiagram(source, theme, { canvas });
   const rendered = `Rendered ${diagram.type} diagram, ${diagram.width}x${diagram.height}.`;
 
   if (output === undefined) {
