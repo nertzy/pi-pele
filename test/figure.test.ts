@@ -36,7 +36,7 @@ function figure(width: number, height: number) {
 }
 
 /** The cells a terminal is told to draw an image over. */
-function cells(lines: string[]) {
+function cells(lines: readonly string[]) {
   const placement = /c=(\d+),r=(\d+)/.exec(lines[0] ?? "");
   assert.ok(placement, `Expected an image, got: ${JSON.stringify(lines)}`);
   assert.equal(lines.length, Number(placement[2]));
