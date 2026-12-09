@@ -10,5 +10,5 @@
     "target": "ES2024",
     "types": ["node"]
   },
-  "include": ["extension.ts", "src/**/*.ts", "test/**/*.ts"]
+  "include": ["extension.ts", "src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"]
 }
