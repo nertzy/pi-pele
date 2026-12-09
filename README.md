@@ -1,14 +1,16 @@
 # pi-pele
 
 [![CI](https://github.com/nertzy/pi-pele/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nertzy/pi-pele/actions/workflows/ci.yml)
-![npm: unpublished](https://img.shields.io/badge/npm-unpublished-lightgrey)
+[![npm](https://img.shields.io/npm/v/pi-pele)](https://www.npmjs.com/package/pi-pele)
 
 Render Mermaid diagrams with [Pele](https://pele.run) from the command line or inline in [Pi](https://github.com/earendil-works/pi). The CLI writes SVG and PNG files without a Pi session. The extension uses the same renderer and shows diagrams in the transcript. Both render in-process without a browser or a network request.
 
 ## Install
 
+Until the first npm release is available, install from GitHub with `pi install git:github.com/nertzy/pi-pele` or `npm install --global github:nertzy/pi-pele`. For a published release:
+
 ```sh
-pi install git:github.com/nertzy/pi-pele
+pi install npm:pi-pele
 ```
 
 Run `/reload` in existing sessions, or start a new one. Pi loads the extension and the bundled `pi-pele` skill. Both the CLI and the extension need Node.js 24 or later.
@@ -16,7 +18,7 @@ Run `/reload` in existing sessions, or start a new one. Pi loads the extension a
 For the standalone command, install the package with npm instead:
 
 ```sh
-npm install --global github:nertzy/pi-pele
+npm install --global pi-pele
 ```
 
 To use the [agent skill](skills/pi-pele/SKILL.md) outside Pi, link the installed package's `skills/pi-pele` directory into your agent's skill directory. For example, for a host that reads `.agents/skills`:

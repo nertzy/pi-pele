@@ -19,14 +19,12 @@ jobs:
           node-version: 24.x
           cache: npm
       - run: npm ci
-      - name: Install actionlint
-        shell: bash
-        run: |
-          mkdir -p "$RUNNER_TEMP/actionlint"
-          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/914e7df21a07ef503a81201c76d2b11c789d3fca/scripts/download-actionlint.bash) \
-            1.7.12 "$RUNNER_TEMP/actionlint"
-          echo "$RUNNER_TEMP/actionlint" >> "$GITHUB_PATH"
-      - run: npm run lint
+      - run: npm run lint:biome && npm run lint:markdown
+      - uses: jdx/jactionlint@78d575f30adb2ba976bff105df28d1c152f2b14e # v2.7.1
+        with:
+          profile: correctness
+          strict-exit: true
+          online: false
 
   test:
     runs-on: ubuntu-latest
@@ -45,3 +43,7 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run pack:check
+      - name: Smoke-test the installable CLI
+        run: |
+          tarball=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
+          node scripts/check-packed-cli.mjs "$RUNNER_TEMP/$tarball"
