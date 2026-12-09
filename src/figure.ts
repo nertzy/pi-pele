@@ -39,7 +39,7 @@ export class Figure implements Component {
     this.#image = new Image(png, "image/png", theme, this.#size);
   }
 
-  render(width: number): string[] {
+  render(width: number) {
     // Measured on every draw: the terminal's font can change after the figure
     // was first drawn.
     const size = this.#dimensions ? naturalSize(this.#dimensions) : {};
