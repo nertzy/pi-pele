@@ -1,4 +1,4 @@
-import { Theme } from "@earendil-works/pi-coding-agent";
+import { Theme, type ThemeAppearance } from "@earendil-works/pi-coding-agent";
 import type { Color } from "@earendil-works/pi-tui";
 
 import { diagramPalette, type PaletteColors } from "./palette.ts";
@@ -9,6 +9,7 @@ import { THEMES } from "./themes.ts";
 /** The part of Pi's `Theme` a diagram is colored from. */
 export interface PiTheme {
   readonly colors: PaletteColors & { readonly toolPendingBg: Color };
+  readonly appearance?: ThemeAppearance;
 }
 
 /** The part of Pi's extension context a render reads. */
@@ -55,9 +56,9 @@ export function sessionLook(session: Session): Look {
  * Pi's themes color panels and text, and have no token for the page behind
  * them: that is the terminal's own background. Pi asks the terminal for it,
  * though, and gives it to any background token a theme leaves unset. So a
- * theme with every token unset reads the page back: the color the terminal
- * reported, or Pi's guess from the terminal's appearance when it reported
- * none.
+ * theme with every token unset and the active theme's appearance reads the
+ * page back: the color the terminal reported, or Pi's guess for that
+ * appearance when the terminal reported none.
  */
 export function pageColor(theme: PiTheme): Color | undefined {
   // The tokens are the running Pi's, whichever version that is.
@@ -65,10 +66,14 @@ export function pageColor(theme: PiTheme): Color | undefined {
     Object.keys(theme.colors).map((token) => [token, ""]),
   );
   try {
+    // Pass the active theme's appearance: an all-unset Theme has no concrete
+    // colors to detect it from, so omitting it falls back to dark whenever the
+    // terminal reports no background and leaves light themes black-on-black.
     return new Theme(
       unset as ConstructorParameters<typeof Theme>[0],
       {} as ConstructorParameters<typeof Theme>[1],
       "truecolor",
+      theme.appearance ? { appearance: theme.appearance } : undefined,
     ).colors.toolPendingBg;
   } catch {
     return undefined;

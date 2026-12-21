@@ -4,7 +4,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { Theme } from "@earendil-works/pi-coding-agent";
 import { colorToHex, rgbColor } from "@earendil-works/pi-tui";
 
-import { pageColor, piThemeVariables } from "../src/pi-theme.ts";
+import { pageColor, piThemeVariables, sessionLook } from "../src/pi-theme.ts";
 import { terminalSession } from "./sessions.ts";
 
 test("colors a diagram from the Pi theme's tokens and the page", () => {
@@ -59,7 +59,7 @@ test("steps fills lighter than the page in a dark theme", () => {
  * A theme Pi made, with the few tokens its constructor insists on. None of
  * them is the page: Pi themes have no token for it.
  */
-function piTheme(): Theme {
+function darkPiTheme(): Theme {
   return new Theme(
     {
       text: "#f0f0f0",
@@ -74,6 +74,38 @@ function piTheme(): Theme {
   );
 }
 
+/** A light Pi theme with dark text and light panels. */
+function lightPiTheme(): Theme {
+  return new Theme(
+    {
+      text: "#100f0f",
+      muted: "#6f6e69",
+      borderMuted: "#e6e4d9",
+      accent: "#1c6c66",
+      error: "#af3029",
+      thinkingXhigh: "#1c6c66",
+    } as never,
+    { toolPendingBg: "#faeec6", selectedBg: "#e6e4d9" } as never,
+    "truecolor",
+  );
+}
+
+/** A Pi theme with no concrete colors, whose appearance follows the terminal. */
+function systemPiTheme(): Theme {
+  return new Theme(
+    {
+      text: "",
+      muted: "",
+      borderMuted: "",
+      accent: "",
+      error: "",
+      thinkingXhigh: "",
+    } as never,
+    { toolPendingBg: "", selectedBg: "" } as never,
+    "truecolor",
+  );
+}
+
 let colorFgBg: string | undefined;
 beforeEach(() => {
   colorFgBg = process.env.COLORFGBG;
@@ -84,24 +116,41 @@ afterEach(() => {
 });
 
 // No terminal answers a color query in a test, so what Pi knows of the page
-// is its guess from the terminal's appearance. A terminal that answers gives
-// its real background the same way.
-test("reads the page color Pi goes by, in a light terminal", () => {
-  process.env.COLORFGBG = "0;15";
+// is its guess for the theme's appearance. A terminal that answers gives its
+// real background the same way.
+test("falls back to a light page for a light theme when the terminal reports none", () => {
+  delete process.env.COLORFGBG;
+  const theme = lightPiTheme();
 
-  const page = pageColor(piTheme());
+  const page = pageColor(theme);
+  const look = sessionLook({ cwd: "/", mode: "tui", ui: { theme } });
 
   assert.ok(page);
   assert.equal(colorToHex(page), "#ffffff");
+  assert.equal(look.theme["--pele-bg"], "#ffffff");
+  assert.equal(look.theme["--pele-surface"], "#f1f1f1");
+  assert.equal(look.theme["--pele-surface-alt"], "#e2e2e2");
 });
 
-test("reads the page color Pi goes by, in a dark terminal", () => {
-  process.env.COLORFGBG = "15;0";
+test("falls back to a dark page for a dark theme even when COLORFGBG disagrees", () => {
+  process.env.COLORFGBG = "0;15";
 
-  const page = pageColor(piTheme());
+  const page = pageColor(darkPiTheme());
 
   assert.ok(page);
   assert.equal(colorToHex(page), "#000000");
+});
+
+test("reads the page color from the terminal's appearance when the theme has none", () => {
+  process.env.COLORFGBG = "0;15";
+  const light = pageColor(systemPiTheme());
+  assert.ok(light);
+  assert.equal(colorToHex(light), "#ffffff");
+
+  process.env.COLORFGBG = "15;0";
+  const dark = pageColor(systemPiTheme());
+  assert.ok(dark);
+  assert.equal(colorToHex(dark), "#000000");
 });
 
 test("has no page color for a theme Pi did not make", () => {
