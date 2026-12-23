@@ -89,14 +89,14 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@earendil-works/pi-ai": "1.8.0",
-    "@earendil-works/pi-coding-agent": "1.8.0",
-    "@earendil-works/pi-tui": "1.8.0",
-    "@types/node": "26.6.11",
-    "markdownlint-cli2": "0.24.2",
-    "typebox": "1.4.8",
-    "typescript": "7.0.2"
+    "@biomejs/biome": "2.6.11",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-tui": "1.10.0",
+    "@types/node": "26.6.12",
+    "markdownlint-cli2": "0.25.0",
+    "typebox": "1.4.10",
+    "typescript": "7.1.2"
   },
   "overrides": {
     "katex": "0.18.2"
