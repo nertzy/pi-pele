@@ -20,7 +20,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint:biome && npm run lint:markdown
-      - uses: jdx/jactionlint@78d575f30adb2ba976bff105df28d1c152f2b14e # v2.7.1
+      - uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
         with:
           profile: correctness
           strict-exit: true

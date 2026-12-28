@@ -4,7 +4,7 @@ Thanks for helping improve pi-pele.
 
 ## Development
 
-You need Node.js 24 or later and npm 11.15 or later; `package.json` enforces both through `engines` and `devEngines`. Linting also needs [jactionlint](https://github.com/jdx/jactionlint) 2.7.1 on your `PATH`.
+You need Node.js 24 or later and npm 11.15 or later; `package.json` enforces both through `engines` and `devEngines`. Linting also needs [arbitre](https://github.com/jdx/arbitre) 3.2.0 on your `PATH`.
 
 ```sh
 npm ci
