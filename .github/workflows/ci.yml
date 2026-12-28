@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -22,9 +26,7 @@ jobs:
       - run: npm run lint:biome && npm run lint:markdown
       - uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
         with:
-          profile: correctness
           strict-exit: true
-          online: false
 
   test:
     runs-on: ubuntu-latest
