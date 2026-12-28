@@ -33,9 +33,7 @@ jobs:
       - run: npm run lint:biome && npm run lint:markdown
       - uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
         with:
-          profile: correctness
           strict-exit: true
-          online: false
       - run: npm test && npm run typecheck && npm run pack:check
       - name: Install and exercise the release tarball
         run: |
